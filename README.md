@@ -1,2 +1,19 @@
-# aliyun-aws-cloud
-Companion code for 'Alibaba Cloud vs AWS: Cloud Platform Principles and Practice' (Book 18) — CLI scripts, Terraform/ROS templates and lab code.
+# 阿里云与 AWS 对照：云平台原理与实战 — 配套代码
+
+本书《阿里云与 AWS 对照：云平台原理与实战》（第 18 本）配套代码仓库。
+
+## 内容
+
+- `chXX-blockYY.sh`：各章 Shell/CLI 脚本示例（批量操作、快照、密钥轮换、成本查询等）
+- `chXX-blockYY.tf`：第 24 章综合案例的 Terraform 模板（VPC、ECS/EC2、存储、KMS、监控）
+- `chXX-blockYY.yaml`：Kubernetes 清单示例（第 16、17 章）
+- `chXX-blockYY.py` / `.json`：密钥信封加密等代码与配置示例
+
+文件命名与书中章节对应：`ch24-block09.tf` 即第 24 章第 9 个代码块。零散单行命令未单独成文件，见书中正文与附录 B CLI 速查。
+
+## 使用注意
+
+- 所有命令中的账号、密钥、资源 ID、地域均使用占位符，使用前替换为自己的值。
+- 凭据不要写进脚本：用 `aliyun configure` / `aws configure` 存入本机凭据文件，或用环境变量、实例角色传入。
+- 第 24 章综合案例的资源用完必须释放，释放顺序见第 24 章正文；释放后用书中给出的 CLI 核查命令与账单检查确认。
+- 本仓库代码以两家官方文档语法为准（查阅日期 2026-12-10），平台演进后个别参数可能变化，运行前以官方文档复核为准。
