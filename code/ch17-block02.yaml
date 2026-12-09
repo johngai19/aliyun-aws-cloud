@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  app.properties: |
+    server.port=8080
+    log.level=INFO
+  feature.new-ui: "true"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: <镜像仓库地址>/web:1.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: FEATURE_NEW_UI
+              valueFrom:
+                configMapKeyRef:
+                  name: web-config
+                  key: feature.new-ui
+          volumeMounts:
+            - name: config
+              mountPath: /etc/app
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: web-config
